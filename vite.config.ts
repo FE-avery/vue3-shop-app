@@ -15,9 +15,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  build: {
-    outDir: 'uniapp-shop-app',
-  },
+  // build: {
+  //   outDir: 'uniapp-shop-app',
+  // },
   css: {
     postcss: {
       plugins: [

@@ -18,5 +18,13 @@ export default defineConfigWithVueTs(
 
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
+
+  // 自定义规则
+  {
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'warn', // 将any类型检查降级为警告
+    },
+  },
+
   skipFormatting,
 )

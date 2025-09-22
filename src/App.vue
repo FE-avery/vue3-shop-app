@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { upgrade } from '@ombro/h5plus'
 
 const router = useRouter()
 const mobileMenuOpen = ref(false)
@@ -27,7 +28,28 @@ onMounted(() => {
       router.replace({ name: 'home' })
     }
   }, 100)
+
+  // 检查应用更新（延迟3秒，确保应用完全加载）
+  setTimeout(() => {
+    checkAppUpdate()
+  }, 3000)
 })
+
+// 使用@ombro/h5plus检查应用更新
+const checkAppUpdate = async () => {
+  try {
+    await upgrade({
+      // 服务器上manifest.json的访问地址，替换为您的实际服务器地址
+      manifestUrl: `http://42.192.51.159:8866/manifest.json?t=${Date.now()}`,
+      // 安装完成后的行为：'restart' 立即重启 | 'none' 下次启动生效
+      behavior: 'restart',
+    })
+
+    console.log('热更新检查完成')
+  } catch (error) {
+    console.error('热更新检查失败:', error)
+  }
+}
 
 const toggleMobileMenu = () => {
   mobileMenuOpen.value = !mobileMenuOpen.value
@@ -52,9 +74,9 @@ const navigateToCart = () => {
   }
 }
 
-const navigateToProfile = () => {
-  if (router.currentRoute.value.path !== '/profile') {
-    router.push('/profile')
+const navigateToSettings = () => {
+  if (router.currentRoute.value.path !== '/settings') {
+    router.push('/settings')
   }
 }
 </script>
@@ -74,7 +96,7 @@ const navigateToProfile = () => {
               <li><router-link to="/" class="nav-link">首页</router-link></li>
               <li><router-link to="/products" class="nav-link">商品</router-link></li>
               <li><router-link to="/cart" class="nav-link">购物车</router-link></li>
-              <li><router-link to="/profile" class="nav-link">我的</router-link></li>
+              <li><router-link to="/settings" class="nav-link">设置</router-link></li>
             </ul>
           </div>
           <!-- 移动端菜单按钮 -->
@@ -104,9 +126,9 @@ const navigateToProfile = () => {
         <span class="nav-icon">🛒</span>
         <span class="nav-text">购物车</span>
       </div>
-      <div class="bottom-nav-item" @click="navigateToProfile">
-        <span class="nav-icon">👤</span>
-        <span class="nav-text">我的</span>
+      <div class="bottom-nav-item" @click="navigateToSettings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-text">设置</span>
       </div>
     </nav>
   </div>

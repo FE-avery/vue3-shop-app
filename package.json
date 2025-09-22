@@ -1,6 +1,6 @@
 {
   "name": "vue3-shop-app",
-  "version": "0.0.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,14 +8,20 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "run-p type-check \"build-only {@}\" --",
-    "preview": "vite preview",
+    "build": "oh5plus update-version && run-p type-check \"build-only {@}\" -- && oh5plus wgt",
     "build-only": "vite build",
+    "preview": "vite preview",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
-    "format": "prettier --write src/"
+    "format": "prettier --write src/",
+    "sync": "oh5plus sync",
+    "sync:forward": "oh5plus sync --forward",
+    "sync:reverse": "oh5plus sync --reverse",
+    "wgt": "oh5plus wgt",
+    "version:update": "oh5plus update-version"
   },
   "dependencies": {
+    "@ombro/h5plus": "^1.0.0",
     "pinia": "^3.0.3",
     "vue": "^3.5.18",
     "vue-router": "^4.5.1"
